@@ -1,5 +1,8 @@
 # Manatan Flashcards extension capabilities
 
+> This guide covers the local checkout. SDK development has moved to
+> [KolbyML/Manatan](https://github.com/KolbyML/Manatan) · [Current guide](https://github.com/KolbyML/Manatan/blob/master/docs/flashcards/CAPABILITIES.md).
+
 Extensions use host-mediated interfaces defined in
 [`world.wit`](../crates/manatan-flashcards-sdk/wit/world.wit). Request only the
 permissions your feature needs. A declared interface is an API contract, not

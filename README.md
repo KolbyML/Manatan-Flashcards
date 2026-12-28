@@ -1,11 +1,15 @@
-# Manatan Flashcards — Extension SDK
+# Manatan Flashcards extensions
 
-Public SDK for building [Manatan Flashcards](https://manatan.com/srs) extensions as
-sandboxed **WebAssembly components**.
+> **SDK development has moved to [KolbyML/Manatan](https://github.com/KolbyML/Manatan).**
+> Use the main repository for SDK issues and contributions. The new workspace
+> paths are [`crates/manatan-flashcards-sdk/`](https://github.com/KolbyML/Manatan/tree/master/crates/manatan-flashcards-sdk) and [`docs/flashcards/`](https://github.com/KolbyML/Manatan/tree/master/docs/flashcards).
 
-Manatan Flashcards is a spaced-repetition app. Build dashboard visualizations, review
-tools, custom study workflows, and local integrations as self-contained
-WebAssembly packages with explicit permissions.
+This repository continues to host [extensions](extensions/), the
+[shared catalog](catalog/README.md), and the [update feed](updates/README.md)
+for [Manatan Flashcards](https://manatan.com/srs). Existing installations
+and crates.io dependencies need no changes.
+
+## Building extensions in this checkout
 
 The [SDK 0.1.0 developer preview](https://crates.io/crates/manatan-flashcards-sdk/0.1.0)
 is available on crates.io. Standalone projects can use:
@@ -17,16 +21,8 @@ manatan-flashcards-sdk = "=0.1.0"
 Use the local workspace dependency when developing this repository. The
 extension protocol remains `manatan:srs`, preserving existing host compatibility.
 
-- **Independent of the private host.** This repo defines the entire contract in
-  [`world.wit`](crates/manatan-flashcards-sdk/wit/world.wit) and a thin Rust SDK over it. Nothing here
-  depends on Manatan's closed-source host. Anyone can build an extension
-  without access to, or changes to, the Manatan app.
-- **Capability-sandboxed.** An extension can only touch what it declares in its
-  manifest and the user grants: the collection, the reviewer, key-value
-  storage, the network, an HTTP listener. No ambient filesystem or network
-  access — the host mediates every call.
-- **Language-agnostic contract.** The SDK here is Rust, but the WIT world is
-  the real API; any language that targets the Component Model can implement it.
+The [local SDK](crates/manatan-flashcards-sdk/) and its [WIT interface](crates/manatan-flashcards-sdk/wit/world.wit)
+remain available so the extensions here can build independently.
 
 ## Quickstart
 
@@ -77,21 +73,11 @@ browser, sync…), render HTML into **surfaces** (`dashboard`, `overview`,
 `reviewer`, `browser`, `editor`, `stats`), transform card HTML, and implement
 custom `{{filter:field}}` template filters.
 
-## Layout
+## Repository guides
 
-```
-crates/manatan-flashcards-sdk/wit/       the public contract (included in the crate)
-crates/manatan-flashcards-sdk/           ergonomic Rust bindings over the WIT
-extensions/sample-extension/      a minimal, buildable extension
-extensions/review-heatmap/        contribution-calendar on the dashboard surface
-extensions/reviewer-progress/     a "N reviewed today" badge on the reviewer surface
-extensions/power-extension/       a Tools-menu command that buries the current card
-extensions/anki-connect/          compatibility bridge for existing external tools
-extensions/event-logger/          hooks, a Tools-menu command, and a timer
-examples/deck-counter/            standalone, registry-SDK tutorial example
-docs/AUTHORING.md                 toolchain, build, manifest, packaging
-docs/RELEASING.md                 local verification and approval gates
-```
+- [Extension authoring](docs/AUTHORING.md)
+- [Permissions and capabilities](docs/CAPABILITIES.md)
+- [Local verification](docs/RELEASING.md)
 
 ## License
 

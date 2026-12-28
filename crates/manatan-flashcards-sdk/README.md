@@ -1,5 +1,8 @@
 # Manatan Flashcards extension SDK
 
+> SDK development has moved to [KolbyML/Manatan](https://github.com/KolbyML/Manatan).
+> Find the crate under [`crates/manatan-flashcards-sdk/`](https://github.com/KolbyML/Manatan/tree/master/crates/manatan-flashcards-sdk) and guides under [`docs/flashcards/`](https://github.com/KolbyML/Manatan/tree/master/docs/flashcards).
+
 Build Manatan Flashcards extensions as WebAssembly components in Rust. Implement
 `Extension`, export it with `export_extension!`, and package the component
 with a manifest declaring its requested permissions.
@@ -24,7 +27,7 @@ The crate includes its WIT contract in `wit/world.wit`; no private Manatan
 source tree is required. Extensions target `wasm32-unknown-unknown` and are
 wrapped into components using `wasm-tools component new`.
 
-Read the [authoring guide](https://github.com/KolbyML/Manatan-Flashcards/blob/master/docs/AUTHORING.md)
+Read the [authoring guide](https://github.com/KolbyML/Manatan/blob/master/docs/flashcards/AUTHORING.md)
 for the complete build, manifest, and installation workflow. Use only the
 capabilities your extension needs, and test against the intended host version
 and platform before distribution.

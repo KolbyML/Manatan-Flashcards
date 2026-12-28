@@ -1,5 +1,8 @@
 # Preparing an SDK release
 
+> This guide covers the local checkout. SDK development has moved to
+> [KolbyML/Manatan](https://github.com/KolbyML/Manatan) · [Current guide](https://github.com/KolbyML/Manatan/blob/master/docs/flashcards/RELEASING.md).
+
 The `manatan-flashcards-sdk` 0.1.0 developer preview is published on crates.io.
 The original `manatan-srs-sdk` 0.1.0 remains available for existing consumers.
 The standalone example uses the renamed published package directly.

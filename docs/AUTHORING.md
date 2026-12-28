@@ -1,5 +1,8 @@
 # Authoring a Manatan Flashcards extension
 
+> This guide covers the local checkout. SDK development has moved to
+> [KolbyML/Manatan](https://github.com/KolbyML/Manatan) · [Current guide](https://github.com/KolbyML/Manatan/blob/master/docs/flashcards/AUTHORING.md).
+
 An extension is a WebAssembly **component** (a `.wasm` targeting the
 [`extension` world](../crates/manatan-flashcards-sdk/wit/world.wit)) plus a `manifest.json`, zipped together
 into a `.mext` file. This guide covers writing, building, and packaging one in
